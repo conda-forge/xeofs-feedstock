@@ -1,5 +1,5 @@
 {% set name = "xeofs" %}
-{% set version = "3.0.4" %}
+{% set version = "3.0.8" %}
 {% set python_min = "3.10" %}
 
 package:
@@ -7,13 +7,13 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/xeofs-{{ version }}.tar.gz
-  sha256: 406f1b20fea43a627f00f9e550d3ac651a69562af5e854f26e1b7f16fff37449
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/xeofs-{{ version }}.tar.gz
+  sha256: 243731781979b28bb558678142781e9e0b8d2d56cbd4330bf8a668d90067a409
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
