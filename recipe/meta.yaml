@@ -1,6 +1,5 @@
 {% set name = "xeofs" %}
 {% set version = "3.0.9" %}
-{% set python_min = "3.10" %}
 
 package:
   name: {{ name|lower }}
@@ -12,28 +11,29 @@ source:
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
   number: 0
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=42
+    - setuptools-scm >=7
   run:
     - python >={{ python_min }}
     - numpy >=1.24
     - pandas >=2.0.0
     - xarray >=2024.10.0
-    - scikit-learn >=1.0.2
+    - scikit-learn >=1.1.3
     - tqdm >=4.64.0
     - dask >=2023.0.1
-    - typing-extensions >=4.8
   run_constrained:
     - numba >=0.57
     - statsmodels >=0.14.0
     - h5netcdf >=1.0.0
-    - netcdf4 >=1.5.8
+    - h5py >=3.8.0
+    - netcdf4 >=1.6.1
     - zarr >=2.14.0
 
 test:
@@ -42,7 +42,7 @@ test:
   commands:
     - pip check
   requires:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
 
 about:
