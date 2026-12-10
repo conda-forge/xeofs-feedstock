@@ -1,48 +1,54 @@
 {% set name = "xeofs" %}
-{% set version = "3.0.4" %}
-{% set python_min = "3.10" %}
+{% set version = "3.0.9" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/xeofs-{{ version }}.tar.gz
-  sha256: 406f1b20fea43a627f00f9e550d3ac651a69562af5e854f26e1b7f16fff37449
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/xeofs-{{ version }}.tar.gz
+  sha256: be9ce891b96b57d618ef8ed1b6e41f933079b8847c20b534a1d5035b463d1d5b
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+  number: 0
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
     - pip
-    - setuptools
+    - setuptools >=42
+    - setuptools-scm >=7
   run:
     - python >={{ python_min }}
     - numpy >=1.24
     - pandas >=2.0.0
     - xarray >=2024.10.0
-    - scikit-learn >=1.0.2
+    - scikit-learn >=1.1.3
     - tqdm >=4.64.0
     - dask >=2023.0.1
-    - typing-extensions >=4.8
   run_constrained:
     - numba >=0.57
     - statsmodels >=0.14.0
     - h5netcdf >=1.0.0
-    - netcdf4 >=1.5.8
+    - h5py >=3.8.0
+    - netcdf4 >=1.6.1
     - zarr >=2.14.0
 
 test:
+  files:
+    - check_dependencies.py
+  source_files:
+    - pyproject.toml
   imports:
     - xeofs
   commands:
     - pip check
+    - python check_dependencies.py
   requires:
-    - python {{ python_min }}
+    - python {{ python_min }}.*
+    - packaging
     - pip
 
 about:
