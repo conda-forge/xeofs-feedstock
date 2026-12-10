@@ -37,12 +37,18 @@ requirements:
     - zarr >=2.14.0
 
 test:
+  files:
+    - check_dependencies.py
+  source_files:
+    - pyproject.toml
   imports:
     - xeofs
   commands:
     - pip check
+    - python check_dependencies.py
   requires:
     - python {{ python_min }}.*
+    - packaging
     - pip
 
 about:
