@@ -1,5 +1,5 @@
 {% set name = "xeofs" %}
-{% set version = "3.0.10" %}
+{% set version = "3.0.11" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/xeofs-{{ version }}.tar.gz
-  sha256: 4d7863916486e0616a9ff89218537d5f8b3018585c922c4b83367c500e88fea7
+  sha256: f2411e4680e330503a15dffaab8a0d4e3d9d24236cad72a59e5753470406a0db
 
 build:
   noarch: python
